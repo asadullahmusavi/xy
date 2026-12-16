@@ -27,3 +27,10 @@ loginForm.addEventListener("submit", (event) => {
   }
 });
 logoutButton.addEventListener("click", showLogin);
+
+// Keep the real page loader visible until the browser finishes loading the page assets.
+const pageLoader = document.getElementById("page-loader");
+window.addEventListener("load", () => {
+  pageLoader.classList.add("is-hidden");
+  pageLoader.setAttribute("aria-hidden", "true");
+}, { once: true });
