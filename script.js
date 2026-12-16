@@ -47,8 +47,15 @@ filterBtns.forEach((btn) => {
   });
 });
 
-// 5. Project Detail Modal
+// 5. Project Detail Modal and Welcome Greeting
 const modalBackdrop = document.getElementById("modal-backdrop");
+const helloButton = document.getElementById("hello-button");
+
+helloButton.addEventListener("click", () => {
+  modalTitle.textContent = "Hello and welcome! 👋";
+  modalDesc.textContent = "Thanks for visiting xy Studio. We are glad you are here! Explore the work, try the interactive lab, or get in touch."; 
+  modalBackdrop.hidden = false;
+});
 const modalTitle = document.getElementById("modal-title");
 const modalDesc = document.getElementById("modal-desc");
 const modalClose = document.getElementById("modal-close");
