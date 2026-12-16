@@ -3,15 +3,191 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>xy</title>
+  <title>xy — Digital Studio & Portfolio</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="container">
-    <h1>Welcome to xy</h1>
-    <p id="status">Click the button below to test JavaScript.</p>
-    <button id="action-btn" type="button">Click Me</button>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+
+  <header class="navbar">
+    <a href="#" class="logo">xy<span>.</span></a>
+    <nav class="nav-links" id="nav-links">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#lab">Interactive Lab</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="theme-switcher" aria-label="Accent color switcher">
+        <button class="theme-dot active" data-theme="cyan" title="Cyan Theme"></button>
+        <button class="theme-dot" data-theme="violet" title="Violet Theme"></button>
+        <button class="theme-dot" data-theme="emerald" title="Emerald Theme"></button>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero container">
+      <span class="badge">Available for 2026 Projects</span>
+      <h1>Crafting crisp digital experiences at the intersection of <span>design & code</span>.</h1>
+      <p>
+        We build fast web applications, clean interfaces, and modern brand experiences engineered for clarity and speed.
+      </p>
+      <div class="hero-buttons">
+        <a href="#work" class="btn btn-primary">Explore Work</a>
+        <a href="#contact" class="btn btn-secondary">Start a Project</a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>48+</h3>
+          <p>Projects Shipped</p>
+        </div>
+        <div class="stat-card">
+          <h3>99.9%</h3>
+          <p>Uptime & Speed</p>
+        </div>
+        <div class="stat-card">
+          <h3>100%</h3>
+          <p>Clean Architecture</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio / Work Section -->
+    <section id="work" class="section container">
+      <div class="section-header">
+        <div>
+          <h2>Selected Work</h2>
+          <p>Filter recent builds by category.</p>
+        </div>
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="web">Web Apps</button>
+          <button class="filter-btn" data-filter="ui">UI Systems</button>
+          <button class="filter-btn" data-filter="commerce">E-Commerce</button>
+        </div>
+      </div>
+
+      <div class="project-grid" id="project-grid">
+        <article class="project-card" data-category="web">
+          <div class="project-tag">Web App</div>
+          <h3>Nova Analytics Dashboard</h3>
+          <p>Real-time telemetry monitor with sub-second filtering and modular dark UI widgets.</p>
+          <button class="card-link" data-title="Nova Analytics Dashboard" data-desc="Built with zero-dependency vanilla JS, CSS Grid, and WebSockets for live metrics streaming.">View Details →</button>
+        </article>
+
+        <article class="project-card" data-category="commerce">
+          <div class="project-tag">E-Commerce</div>
+          <h3>Kabul Direct Storefront</h3>
+          <p>Lightweight mobile-first online store with instant search and streamlined checkout.</p>
+          <button class="card-link" data-title="Kabul Direct Storefront" data-desc="Optimized for low-bandwidth networks with responsive product cards and local currency support.">View Details →</button>
+        </article>
+
+        <article class="project-card" data-category="ui">
+          <div class="project-tag">UI System</div>
+          <h3>Prism Design Tokens</h3>
+          <p>Accessible glassmorphic component library with live theme switching and keyboard navigation.</p>
+          <button class="card-link" data-title="Prism Design Tokens" data-desc="Includes 30+ reusable CSS variables, fluid typography scales, and focus-visible states.">View Details →</button>
+        </article>
+
+        <article class="project-card" data-category="web">
+          <div class="project-tag">Web App</div>
+          <h3>Pulse Media Downloader</h3>
+          <p>Self-contained local web utility for fast media extraction and queue management.</p>
+          <button class="card-link" data-title="Pulse Media Downloader" data-desc="Clean single-page interface paired with real-time progress bars and format presets.">View Details →</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section container">
+      <div class="section-header">
+        <div>
+          <h2>Capabilities</h2>
+          <p>Focused execution from concept to deployment.</p>
+        </div>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="icon">01</div>
+          <h3>Frontend Engineering</h3>
+          <p>Semantic HTML5, responsive CSS architectures, and interactive JavaScript with zero bloat.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon">02</div>
+          <h3>Interface & Brand Design</h3>
+          <p>High-contrast visual systems, typography pairing, and cohesive digital identities.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon">03</div>
+          <h3>Performance & Deployment</h3>
+          <p>Fast static hosting, Git workflows, SEO fundamentals, and instant load optimization.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Lab Section -->
+    <section id="lab" class="section container">
+      <div class="lab-box">
+        <div class="lab-info">
+          <h2>Interactive UI Lab</h2>
+          <p>Test live card elevation, border glow, and glass blur directly in the browser.</p>
+          <div class="controls">
+            <label>
+              Border Radius: <span id="radius-val">18px</span>
+              <input type="range" id="radius-slider" min="4" max="36" value="18" />
+            </label>
+            <label>
+              Glow Intensity: <span id="glow-val">35%</span>
+              <input type="range" id="glow-slider" min="0" max="80" value="35" />
+            </label>
+          </div>
+        </div>
+        <div class="lab-preview" id="lab-preview">
+          <span class="preview-chip">Live Preview</span>
+          <h3>xy Component</h3>
+          <p>Adjust the sliders to customize this card in real time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section container">
+      <div class="contact-card">
+        <h2>Let's build something together</h2>
+        <p>Send a quick message and we will get back to you within 24 hours.</p>
+        <form id="contact-form">
+          <div class="form-row">
+            <input type="text" id="name" placeholder="Your Name" required />
+            <input type="email" id="email" placeholder="Your Email" required />
+          </div>
+          <textarea id="message" rows="4" placeholder="Tell us about your project..." required></textarea>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p class="form-feedback" id="form-feedback"></p>
+        </form>
+      </div>
+    </section>
   </main>
+
+  <footer class="footer container">
+    <p>© <span id="year"></span> xy Studio. Built with HTML, CSS & JavaScript.</p>
+    <a href="https://github.com/asadullahmusavi/xy" target="_blank" rel="noopener">GitHub Repository ↗</a>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal">
+      <button class="modal-close" id="modal-close" aria-label="Close modal">✕</button>
+      <h3 id="modal-title">Project Title</h3>
+      <p id="modal-desc">Project description goes here.</p>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>
