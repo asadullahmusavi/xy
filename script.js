@@ -51,10 +51,31 @@ filterBtns.forEach((btn) => {
 const modalBackdrop = document.getElementById("modal-backdrop");
 const helloButton = document.getElementById("hello-button");
 
+const greetingForm = document.getElementById("greeting-form");
+const visitorName = document.getElementById("visitor-name");
+const greetSubmit = document.getElementById("greet-submit");
+const greetingResult = document.getElementById("greeting-result");
+
 helloButton.addEventListener("click", () => {
-  modalTitle.textContent = "Hello and welcome! 👋";
-  modalDesc.textContent = "Thanks for visiting xy Studio. We are glad you are here! Explore the work, try the interactive lab, or get in touch."; 
+  modalTitle.textContent = "A personal hello to you 👋";
+  modalDesc.textContent = "Welcome to xy Studio! Enter your name and we will greet you personally.";
+  greetingForm.hidden = false;
+  greetingResult.textContent = "";
+  visitorName.value = "";
   modalBackdrop.hidden = false;
+  visitorName.focus();
+});
+
+greetSubmit.addEventListener("click", () => {
+  const name = visitorName.value.trim();
+  if (!name) {
+    greetingResult.textContent = "Please enter your name first.";
+    visitorName.focus();
+    return;
+  }
+  const hour = new Date().getHours();
+  const timeGreeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+  greetingResult.textContent = `${timeGreeting}, ${name}! 👋 Welcome to xy Studio. We are happy you are here!`;
 });
 const modalTitle = document.getElementById("modal-title");
 const modalDesc = document.getElementById("modal-desc");
@@ -64,6 +85,8 @@ document.querySelectorAll(".card-link").forEach((btn) => {
   btn.addEventListener("click", () => {
     modalTitle.textContent = btn.dataset.title;
     modalDesc.textContent = btn.dataset.desc;
+    greetingForm.hidden = true;
+    greetingResult.textContent = "";
     modalBackdrop.hidden = false;
   });
 });
