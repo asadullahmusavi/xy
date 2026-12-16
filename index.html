@@ -186,6 +186,12 @@
       <button class="modal-close" id="modal-close" aria-label="Close modal">✕</button>
       <h3 id="modal-title">Project Title</h3>
       <p id="modal-desc">Project description goes here.</p>
+      <div id="greeting-form" hidden>
+        <label for="visitor-name">What should we call you?</label>
+        <input type="text" id="visitor-name" maxlength="40" placeholder="Enter your name" autocomplete="given-name" />
+        <button type="button" class="btn btn-primary" id="greet-submit">Show my greeting</button>
+      </div>
+      <p class="form-feedback" id="greeting-result" aria-live="polite"></p>
     </div>
   </div>
 
