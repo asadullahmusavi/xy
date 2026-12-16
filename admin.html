@@ -5,7 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090d16">
   <title>Admin Dashboard — xy Studio</title>
-  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="admin.css?v=20261216-loader-fix">
+  <style>
+    /* Critical loader styles are kept inline so cached CSS cannot break the overlay. */
+    .page-loader{position:fixed!important;inset:0!important;z-index:99999!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important;padding:24px!important;background:#090d16!important;color:#f1f5f9!important;text-align:center!important;opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s ease}
+    .page-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+    .page-loader .loader-spinner{display:block!important;width:50px!important;height:50px!important;border:4px solid rgba(255,255,255,.14)!important;border-top-color:#f97316!important;border-right-color:#f97316!important;border-radius:50%!important;animation:loader-spin .8s linear infinite!important;box-shadow:0 0 24px rgba(249,115,22,.18)}
+    .page-loader p{margin:8px 0 0!important;color:#f1f5f9!important;font-size:15px!important;font-weight:700!important}
+    .page-loader span{color:#94a3b8!important;font-size:12px!important}
+    @keyframes loader-spin{to{transform:rotate(360deg)}}
+    @media(prefers-reduced-motion:reduce){.page-loader .loader-spinner{animation-duration:2s!important}.page-loader{transition:none}}
+  </style>
 </head>
 <body>
   <div class="page-loader" id="page-loader" role="status" aria-label="Loading admin dashboard">
