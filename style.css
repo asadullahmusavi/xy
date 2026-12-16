@@ -5,8 +5,8 @@
   --border: rgba(255, 255, 255, 0.1);
   --text: #f1f5f9;
   --muted: #94a3b8;
-  --accent: #38bdf8;
-  --accent-soft: rgba(56, 189, 248, 0.18);
+  --accent: #f97316;
+  --accent-soft: rgba(249, 115, 22, 0.20);
   --radius: 18px;
 }
 
@@ -134,7 +134,7 @@ body {
   transition: transform 0.2s;
 }
 
-.theme-dot[data-theme="cyan"] { background: #38bdf8; }
+.theme-dot[data-theme="orange"] { background: #f97316; }
 .theme-dot[data-theme="violet"] { background: #a78bfa; }
 .theme-dot[data-theme="emerald"] { background: #34d399; }
 
