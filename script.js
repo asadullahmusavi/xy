@@ -13,7 +13,7 @@ navLinks.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => navLinks.classList.remove("open"));
 });
 
-// 3. Theme Accent Switcher (Cyan / Violet / Emerald)
+// 3. Theme Accent Switcher (Orange / Violet / Emerald)
 const themeDots = document.querySelectorAll(".theme-dot");
 
 themeDots.forEach((dot) => {
@@ -22,7 +22,7 @@ themeDots.forEach((dot) => {
     dot.classList.add("active");
 
     const theme = dot.dataset.theme;
-    if (theme === "cyan") {
+    if (theme === "orange") {
       document.documentElement.removeAttribute("data-accent");
     } else {
       document.documentElement.setAttribute("data-accent", theme);
